@@ -1,5 +1,6 @@
 export const destinations = {
   playStore: process.env.NEXT_PUBLIC_PLAY_STORE_URL || "",
+  webApp: "https://app.virujhealth.com",
   provider: "https://erp.virujhealth.com/auth",
   email: "help@virujhealth.com",
   phone: "+917982958828",

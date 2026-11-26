@@ -11,14 +11,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight,
-  ArrowUpRight,
   CalendarDays,
   Check,
   ChevronDown,
   ClipboardList,
   Hospital,
-  Info,
+  Monitor,
   Loader2,
   Mail,
   MapPin,
@@ -26,9 +24,9 @@ import {
   Search,
   Smartphone,
   Sparkles,
-  Users,
   X,
 } from "lucide-react";
+import { ErpWorkspacePreview, WebAppointmentPreview } from "@/components/ProductPreviews";
 import { destinations } from "@/data/destinations";
 
 type Feature = {
@@ -104,29 +102,14 @@ const faqs: Array<[string, string]> = [
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
-/**
- * Fades and lifts content into view as it enters the viewport.
- */
-function Reveal({
+function SectionBlock({
   children,
   className = "",
-  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
-  delay?: number;
 }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18, margin: "0px 0px -40px 0px" }}
-      transition={{ duration: 0.9, delay, ease: easeOut }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 function Action({
@@ -150,7 +133,6 @@ function Action({
         className={`action ${secondary ? "action-secondary" : "action-primary"} ${className}`}
       >
         {children}
-        <ArrowUpRight size={17} aria-hidden="true" />
       </button>
     );
   }
@@ -161,7 +143,6 @@ function Action({
       className={`action ${secondary ? "action-secondary" : "action-primary"} ${className}`}
     >
       {children}
-      <ArrowUpRight size={17} aria-hidden="true" />
     </a>
   );
 }
@@ -180,6 +161,8 @@ function Phone({
   return (
     <div className={`phone ${className}`}>
       <Image
+        key={screen}
+        className="preview-screen-enter"
         src={`/screens/mobile/${screen}.jpg?v=2`}
         alt={alt}
         width={390}
@@ -338,7 +321,7 @@ export default function LandingPage() {
   }
 
   return (
-    <>
+    <div className="viruj-landing">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -354,26 +337,10 @@ export default function LandingPage() {
         <div className="wrap header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
-            <a href="#patients">
-              <Smartphone size={15} aria-hidden="true" />
-              For you
-            </a>
-            <a href="#organizations">
-              <Hospital size={15} aria-hidden="true" />
-              For care teams
-            </a>
-            <a href="#about">
-              <Info size={15} aria-hidden="true" />
-              About &amp; Coverage
-            </a>
-            <a href="#how-it-works">
-              <CalendarDays size={15} aria-hidden="true" />
-              How it works
-            </a>
-            <a href="#faq">
-              <Sparkles size={15} aria-hidden="true" />
-              Questions
-            </a>
+            <a href="#web-app">Web app</a>
+            <a href="#patients">Mobile app</a>
+            <a href="#organizations">ERP</a>
+            <a href="#about">About</a>
           </nav>
           <div className="header-actions">
             <button
@@ -387,7 +354,6 @@ export default function LandingPage() {
               }}
             >
               <span className="header-btn-text">Get started</span>
-              <ArrowUpRight size={17} aria-hidden="true" />
             </button>
             <button
               className="menu-button"
@@ -413,8 +379,9 @@ export default function LandingPage() {
               transition={{ duration: 0.35, ease: easeOut }}
             >
               {[
-                ["For you", "#patients"],
-                ["For care teams", "#organizations"],
+                ["Web app", "#web-app"],
+                ["Mobile app", "#patients"],
+                ["ERP", "#organizations"],
                 ["About & Coverage", "#about"],
                 ["How it works", "#how-it-works"],
                 ["Questions", "#faq"],
@@ -422,7 +389,6 @@ export default function LandingPage() {
               ].map(([text, href]) => (
                 <a key={href} href={href} onClick={() => setMenuOpen(false)}>
                   {text}
-                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               ))}
             </motion.nav>
@@ -454,9 +420,12 @@ export default function LandingPage() {
           {dialogView === "select" && (
             <>
               <p className="eyebrow">GET STARTED WITH VIRUJ</p>
-              <h2 id="start-dialog-title">Which one are you?</h2>
-              <p>Choose where you’d like to go.</p>
+              <h2 id="start-dialog-title">Choose a Viruj product</h2>
               <div className="start-dialog-choices">
+                <a href={destinations.webApp} className="start-dialog-choice">
+                  <span className="choice-icon"><Monitor size={24} aria-hidden="true" /></span>
+                  <span><strong>Web app</strong><small>Find care in your browser</small></span>
+                </a>
                 {destinations.playStore ? (
                   <a
                     href={destinations.playStore}
@@ -466,10 +435,9 @@ export default function LandingPage() {
                       <Smartphone size={24} aria-hidden="true" />
                     </span>
                     <span>
-                      <strong>I’m a patient / user</strong>
+                      <strong>Mobile app</strong>
                       <small>Get the app on Google Play</small>
                     </span>
-                    <ArrowUpRight size={20} aria-hidden="true" />
                   </a>
                 ) : (
                   <button
@@ -481,10 +449,9 @@ export default function LandingPage() {
                       <Smartphone size={24} aria-hidden="true" />
                     </span>
                     <span>
-                      <strong>I’m a patient / user</strong>
+                      <strong>Mobile app</strong>
                       <small>Join early access waitlist</small>
                     </span>
-                    <ArrowRight size={20} aria-hidden="true" />
                   </button>
                 )}
                 <a href={destinations.provider} className="start-dialog-choice">
@@ -492,10 +459,9 @@ export default function LandingPage() {
                     <Hospital size={24} aria-hidden="true" />
                   </span>
                   <span>
-                    <strong>I’m a healthcare provider</strong>
+                    <strong>Viruj ERP</strong>
                     <small>Open the provider workspace</small>
                   </span>
-                  <ArrowUpRight size={20} aria-hidden="true" />
                 </a>
               </div>
             </>
@@ -569,7 +535,7 @@ export default function LandingPage() {
                     </>
                   ) : (
                     <>
-                      Get Early Access <ArrowRight size={17} />
+                      Get Early Access
                     </>
                   )}
                 </button>
@@ -607,108 +573,50 @@ export default function LandingPage() {
       </dialog>
 
       <main id="main">
-        {/* HERO SECTION */}
-        <section className="hero wrap" aria-labelledby="hero-title">
-          <motion.div
-            className="hero-copy"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: easeOut }}
-          >
-            <p className="eyebrow">
-              <span className="small-dot" />
-              ONE APP. ONE CONNECTED CARE JOURNEY.
-            </p>
-            <h1 id="hero-title">
-              <span className="hero-title-lead">Your care.</span>
-              <br />
-              <em>All together.</em>
-            </h1>
-            <p className="hero-description">
-              Find a doctor. Request a visit. Stay in the loop.
-              <br /> One app for you. One workspace for your care team.
-            </p>
-            <div className="actions hero-actions">
-              <Action
-                onClick={() => openGetStarted("waitlist")}
-                className="hero-waitlist-btn"
-              >
-                Join early access waitlist
-              </Action>
-              <Action
-                href="#organizations"
-                secondary
-                className="hero-care-teams-btn"
-              >
-                For care teams
-              </Action>
-            </div>
-          </motion.div>
-          <div className="hero-visual">
-            {[
-              {
-                label: "01 / FIND CARE",
-                screen: "doctors",
-                alt: "Viruj mobile app showing doctors and departments",
-                className: "",
-                delay: 0.2,
-              },
-              {
-                label: "02 / FOLLOW YOUR VISIT",
-                screen: "health",
-                alt: "Viruj mobile app showing appointment status and history",
-                className: "hero-screen-main",
-                delay: 0.35,
-              },
-              {
-                label: "03 / ASK A QUESTION",
-                screen: "ai",
-                alt: "Viruj mobile AI assistant showing example health questions",
-                className: "",
-                delay: 0.5,
-              },
-            ].map((item) => (
-              <motion.div
-                key={item.label}
-                className={`hero-screen ${item.className}`}
-                initial={{ opacity: 0, y: 48 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.1, delay: item.delay, ease: easeOut }}
-              >
-                <span>{item.label}</span>
-                <Phone
-                  screen={item.screen}
-                  alt={item.alt}
-                  priority={item.className === "hero-screen-main"}
-                />
-              </motion.div>
-            ))}
+        <section className="guide-intro wrap" aria-labelledby="hero-title">
+          <div className="guide-hero-copy">
+            <h1 id="hero-title">Healthcare, connected.</h1>
+            <p>Find care on the web. Follow visits on your phone. Run your practice with Viruj ERP.</p>
           </div>
+          <nav className="guide-launcher" aria-label="Explore Viruj products">
+            <a href="#web-app">
+              <Monitor aria-hidden="true" />
+              <strong>Web app</strong>
+              <span>Find a doctor</span>
+            </a>
+            <a href="#patients">
+              <Smartphone aria-hidden="true" />
+              <strong>Mobile app</strong>
+              <span>Follow your visits</span>
+            </a>
+            <a href="#organizations">
+              <Hospital aria-hidden="true" />
+              <strong>Viruj ERP</strong>
+              <span>Run your practice</span>
+            </a>
+          </nav>
         </section>
 
-        {/* PATIENT SECTION */}
-        <section
-          className="patient-section"
-          id="patients"
-          aria-labelledby="patient-title"
-        >
-          <div className="wrap section">
-            <Reveal className="section-heading heading-row">
-              <div>
-                <p className="eyebrow">FOR YOU &amp; YOUR FAMILY</p>
-                <h2 id="patient-title">
-                  Your next step,
-                  <br />
-                  <em>made simpler.</em>
-                </h2>
-              </div>
-              <p>
-                A familiar app for finding care across departments,
-                <br className="desktop-break" /> following visits, and asking
-                questions.
-              </p>
-            </Reveal>
-            <Reveal className="patient-showcase" delay={0.08}>
+        <div id="products" className="wrap guide-products">
+          <section id="web-app" className="guide-product" aria-labelledby="web-title">
+            <div className="guide-product-copy">
+              <p className="guide-label"><Monitor aria-hidden="true" /> Web app</p>
+              <h2 id="web-title">Find a doctor.</h2>
+              <p>Compare doctors, specialties, and practices in your browser. Choose where you want to go and request an appointment.</p>
+              <Action href={destinations.webApp}>Open web app</Action>
+            </div>
+            <div className="guide-preview guide-preview-web">
+              <WebAppointmentPreview />
+            </div>
+          </section>
+
+          <section id="patients" className="guide-product guide-mobile" aria-labelledby="patient-title">
+            <div className="guide-product-copy">
+              <p className="guide-label"><Smartphone aria-hidden="true" /> Mobile app</p>
+              <h2 id="patient-title">Keep your visits close.</h2>
+              <p>Find care on your phone and follow appointment requests in My Health.</p>
+            </div>
+            <div className="guide-preview guide-preview-mobile">
               <div
                 className="feature-picker"
                 role="tablist"
@@ -727,7 +635,6 @@ export default function LandingPage() {
                   >
                     <Icon size={19} aria-hidden="true" />
                     <span>{name}</span>
-                    <ArrowRight size={17} aria-hidden="true" />
                   </button>
                 ))}
               </div>
@@ -738,299 +645,60 @@ export default function LandingPage() {
                 aria-labelledby={`feature-tab-${activeFeature}`}
                 tabIndex={0}
               >
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    className="feature-copy"
-                    key={feature.name}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.45, ease: easeOut }}
-                  >
-                    <span className="feature-number">
-                      0{activeFeature + 1} / 0{features.length}
-                    </span>
+                <div className="feature-copy">
+                  <div key={feature.name} className="preview-enter">
                     <h3>{feature.title}</h3>
                     <p>{feature.text}</p>
-                    <div className="feature-perks">
-                      <span>✓ Real-time clinic &amp; doctor availability</span>
-                      <span>✓ Upfront consultation fee transparency</span>
-                    </div>
+                  </div>
+                  {destinations.playStore ? (
+                    <Action href={destinations.playStore}>Get it on Google Play</Action>
+                  ) : (
                     <Action onClick={() => openGetStarted("waitlist")}>
                       Join early access waitlist
                     </Action>
-                  </motion.div>
-                </AnimatePresence>
+                  )}
+                </div>
                 <div className="feature-image">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={feature.image}
-                      initial={{ opacity: 0, scale: 0.96, y: 18 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.98, y: -10 }}
-                      transition={{ duration: 0.5, ease: easeOut }}
-                    >
-                      <Phone screen={feature.image} alt={feature.alt} />
-                    </motion.div>
-                  </AnimatePresence>
+                  <Phone screen={feature.image} alt={feature.alt} />
                 </div>
               </div>
-            </Reveal>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* ABOUT & COVERAGE SECTION */}
-        <section
-          className="section wrap about-section"
-          id="about"
-          aria-labelledby="about-title"
-        >
-          <Reveal className="section-heading">
-            <p className="eyebrow">TRANSPARENCY &amp; COVERAGE</p>
-            <h2 id="about-title">
-              Who runs Viruj,
-              <br />
-              <em>and where we operate.</em>
-            </h2>
-            <p>
-              Healthcare should be clear from day one. Here is who is building
-              Viruj and which cities we actively cover.
-            </p>
-          </Reveal>
-
-          <div className="about-grid">
-            <Reveal className="about-card" delay={0.06}>
-              <div className="about-card-icon">
-                <Users size={24} aria-hidden="true" />
-              </div>
-              <h3>Who runs Viruj</h3>
-              <p>
-                Viruj Health is built by our founding and engineering team to
-                eliminate fragmented patient portals, disjointed appointment
-                inboxes, and scattered medical paperwork.
-              </p>
-
-              <div className="founders-list">
-                <div className="founder-item">
-                  <div className="founder-avatar">VP</div>
-                  <div className="founder-info">
-                    <strong>Vasu Pandey</strong>
-                    <span>Founder</span>
-                  </div>
-                </div>
-                <div className="founder-item">
-                  <div className="founder-avatar">AN</div>
-                  <div className="founder-info">
-                    <strong>Abhishek Negi</strong>
-                    <span>Chief Technology Officer (CTO)</span>
-                  </div>
-                </div>
-              </div>
-
-              <ul className="about-list">
-                <li>
-                  <Check size={16} aria-hidden="true" /> Privacy-first healthcare architecture
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Clinically-grounded doctor workflows
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Built around DPDP Act (2023) privacy
-                  principles
-                </li>
-              </ul>
-              <Link href="/privacy" className="about-policy-link">
-                Read our Privacy Policy &amp; Data Protections →
-              </Link>
-            </Reveal>
-
-            <Reveal className="about-card" delay={0.12}>
-              <div>
-                <div className="about-card-icon">
-                  <MapPin size={24} aria-hidden="true" />
-                </div>
-                <h3>Where we operate</h3>
-                <p>
-                  <strong>Current In-Person Care Coverage:</strong>
-                </p>
-                <div className="coverage-tags">
-                  <span className="coverage-tag active">
-                    <span className="status-dot-live" /> Noida
-                  </span>
-                  <span className="coverage-tag active">
-                    <span className="status-dot-live" /> Greater Noida
-                  </span>
-                  <span className="coverage-tag active">
-                    <span className="status-dot-live" /> Ghaziabad
-                  </span>
-                </div>
-                <p className="coverage-subtext">
-                  Direct appointment booking and check-in are live across
-                  clinics and hospitals in these cities.
-                </p>
-
-                <div className="expansion-box">
-                  <div className="expansion-header">
-                    <strong>Expanding Next:</strong>
-                    <span>
-                      Delhi, Gurugram, Faridabad, Bengaluru, Mumbai &amp; Pune
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openGetStarted("waitlist")}
-                    className="city-request-btn"
-                  >
-                    Request Viruj in your city →
-                  </button>
-                </div>
-              </div>
-
-              {/* Visually separated box for Nationwide Access */}
-              <div className="nationwide-callout-card">
-                <div className="nationwide-card-header">
-                  <Sparkles size={16} className="text-wine" aria-hidden="true" />
-                  <strong>Nationwide Digital Access</strong>
-                </div>
-                <p>
-                  AI symptom guidance, doctor visit preparation, and your
-                  personal uploaded health records timeline are accessible
-                  anywhere across India.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* HOW IT WORKS SECTION */}
-        <section
-          className="section wrap how-section"
-          id="how-it-works"
-          aria-labelledby="how-title"
-        >
-          <Reveal className="section-heading">
-            <p className="eyebrow">HOW A VISIT WORKS</p>
-            <h2 id="how-title">
-              From finding care
-              <br />
-              <em>to showing up.</em>
-            </h2>
-          </Reveal>
-          <div className="steps-container">
-            <ol className="steps">
-              {[
-                [
-                  "Find your doctor",
-                  "Choose a doctor, department, and the clinic or hospital practice you want to visit.",
-                ],
-                [
-                  "Request a time",
-                  "Add your patient details and send your appointment request.",
-                ],
-                [
-                  "Check the update",
-                  "Your care team reviews it. My Health shows the current status.",
-                ],
-                [
-                  "Arrive for your visit",
-                  "After approval, follow your practice’s check-in instructions.",
-                ],
-              ].map(([title, text], index) => (
-                <motion.li
-                  key={title}
-                  className="step-item"
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{
-                    duration: 0.8,
-                    delay: index * 0.08,
-                    ease: easeOut,
-                  }}
-                >
-                  <div className="step-header">
-                    <span className="step-number">0{index + 1}</span>
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ORGANIZATIONS SECTION */}
-        <section
-          className="organization-section"
-          id="organizations"
-          aria-labelledby="org-title"
-        >
-          <div className="wrap section org-grid">
-            <Reveal className="org-copy">
-              <p className="eyebrow">FOR DOCTORS &amp; CARE TEAMS</p>
-              <h2 id="org-title">
-                Less chasing.
-                <br />
-                <em>More time for patients.</em>
-              </h2>
-              <p>
-                Give your team one workspace for appointment requests, patient
-                visits, and everyday clinical tasks.
-              </p>
-              <ul className="check-list">
-                <li>
-                  <Check size={18} aria-hidden="true" />
-                  Requests land in one queue
-                </li>
-                <li>
-                  <Check size={18} aria-hidden="true" />
-                  Approve, reschedule, or decline in a tap
-                </li>
-                <li>
-                  <Check size={18} aria-hidden="true" />
-                  Staff see only what their role allows
-                </li>
-              </ul>
+          <section id="organizations" className="guide-product" aria-labelledby="org-title">
+            <div className="guide-product-copy">
+              <p className="guide-label"><Hospital aria-hidden="true" /> Viruj ERP</p>
+              <h2 id="org-title">Run the practice.</h2>
+              <p>Review appointment requests in one queue, coordinate visits, and give staff access based on their role.</p>
               <div className="actions">
-                <Action href="#contact">Ask for a demo</Action>
-                <a
-                  className="action action-provider-outline"
-                  href={destinations.provider}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open provider portal{" "}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+                <Action href="#contact">Request a demo</Action>
+                <Action href={destinations.provider} secondary>Open ERP</Action>
               </div>
-            </Reveal>
+            </div>
+            <div className="guide-preview guide-preview-erp">
+              <ErpWorkspacePreview />
+            </div>
+          </section>
+        </div>
 
-            <Reveal delay={0.12} className="provider-showcase-container">
-              <div className="provider-showcase-wrapper">
-                <div className="provider-window-frame">
-                  <div className="window-frame-header">
-                    <div className="window-dots">
-                      <span className="window-dot red" />
-                      <span className="window-dot yellow" />
-                      <span className="window-dot green" />
-                    </div>
-                    <span className="window-title">
-                      erp.virujhealth.com — Hospital Workspace
-                    </span>
-                  </div>
-                  <div className="window-content">
-                    <Image
-                      src="/screens/erp-production.jpg"
-                      alt="Viruj Provider ERP Workspace Command Center"
-                      width={1093}
-                      height={930}
-                      className="erp-window-image"
-                    />
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+        <section id="about" className="wrap guide-coverage" aria-labelledby="about-title">
+          <div>
+            <p className="guide-label"><MapPin aria-hidden="true" /> Coverage</p>
+            <h2 id="about-title">Starting in Delhi NCR.</h2>
           </div>
+          <div>
+            <p>In-person appointment coverage focuses on Noida, Greater Noida, and Ghaziabad. Availability depends on the practice you choose.</p>
+            <a href="#contact">Ask about your city</a>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="wrap guide-steps" aria-labelledby="how-title">
+          <h2 id="how-title">How an appointment works</h2>
+          <ol>
+            <li>Find a doctor and choose a practice.</li>
+            <li>Request a time and follow the status in My Health.</li>
+            <li>Once confirmed, follow the practice’s check-in instructions.</li>
+          </ol>
         </section>
 
         {/* FAQ SECTION */}
@@ -1039,15 +707,10 @@ export default function LandingPage() {
           id="faq"
           aria-labelledby="faq-title"
         >
-          <Reveal>
-            <p className="eyebrow">A FEW THINGS TO KNOW</p>
-            <h2 id="faq-title">
-              Good questions.
-              <br />
-              <em>Simple answers.</em>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.08} className="faq-list">
+          <SectionBlock>
+            <h2 id="faq-title">Questions</h2>
+          </SectionBlock>
+          <SectionBlock className="faq-list">
             {faqs.map(([question, answer]) => (
               <details key={question}>
                 <summary>
@@ -1057,7 +720,7 @@ export default function LandingPage() {
                 <p>{answer}</p>
               </details>
             ))}
-          </Reveal>
+          </SectionBlock>
         </section>
 
         {/* CONTACT SECTION WITH REAL ASYNC FORM SUBMISSION */}
@@ -1066,13 +729,8 @@ export default function LandingPage() {
           id="contact"
           aria-labelledby="contact-title"
         >
-          <Reveal>
-            <p className="eyebrow">TALK TO US</p>
-            <h2 id="contact-title">
-              Let’s make it
-              <br />
-              <em>work for you.</em>
-            </h2>
+          <SectionBlock>
+            <h2 id="contact-title">Contact Viruj</h2>
             <p>
               Early app access, a provider team demo, or questions about
               coverage.
@@ -1084,10 +742,10 @@ export default function LandingPage() {
               {destinations.email}
             </a>
             <a href={`tel:${destinations.phone}`} className="text-link">
-              +91 79829 58828 <ArrowUpRight size={15} aria-hidden="true" />
+              +91 79829 58828
             </a>
-          </Reveal>
-          <Reveal delay={0.1}>
+          </SectionBlock>
+          <SectionBlock>
             <form onSubmit={handleContactSubmit} className="contact-form">
               <fieldset>
                 <legend>I’m interested in</legend>
@@ -1173,13 +831,13 @@ export default function LandingPage() {
                     </>
                   ) : (
                     <>
-                      Send message <ArrowRight size={17} />
+                      Send message
                     </>
                   )}
                 </button>
               )}
             </form>
-          </Reveal>
+          </SectionBlock>
         </section>
       </main>
 
@@ -1193,8 +851,9 @@ export default function LandingPage() {
           <nav aria-label="Footer navigation">
             <div>
               <strong>Explore</strong>
-              <a href="#patients">Patient app</a>
-              <a href="#organizations">For care teams</a>
+              <a href="#web-app">Web app</a>
+              <a href="#patients">Mobile app</a>
+              <a href="#organizations">ERP</a>
               <a href="#about">About &amp; Coverage</a>
               <a href="#how-it-works">How it works</a>
             </div>
@@ -1225,6 +884,6 @@ export default function LandingPage() {
           </span>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
