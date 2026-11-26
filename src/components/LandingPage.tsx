@@ -5,16 +5,26 @@ import {
   useState,
   type FormEvent,
   type KeyboardEvent,
+  type PointerEvent,
   type ReactNode,
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Activity,
+  Bell,
+  Bone,
+  BriefcaseMedical,
   CalendarDays,
   Check,
   ChevronDown,
   ClipboardList,
+  Ear,
+  FlaskConical,
+  FolderClosed,
+  Hand,
+  HeartPulse,
   Hospital,
   Monitor,
   Loader2,
@@ -22,12 +32,53 @@ import {
   MapPin,
   Menu,
   Search,
+  ScanLine,
+  Smile,
   Smartphone,
   Sparkles,
+  Venus,
   X,
 } from "lucide-react";
-import { ErpWorkspacePreview, WebAppointmentPreview } from "@/components/ProductPreviews";
+import {
+  ErpWorkspacePreview,
+  WebAppointmentPreview,
+} from "@/components/ProductPreviews";
 import { destinations } from "@/data/destinations";
+
+const tabletServices = [
+  { label: "Doctors", Icon: BriefcaseMedical },
+  { label: "Hospitals", Icon: Hospital },
+  { label: "Clinics", Icon: Activity },
+  { label: "Lab Tests", Icon: FlaskConical },
+  { label: "Scans", Icon: ScanLine },
+  { label: "Records", Icon: FolderClosed },
+];
+
+const tabletSpecialties = [
+  { label: "General Care", Icon: BriefcaseMedical },
+  { label: "Heart Care", Icon: HeartPulse },
+  { label: "Women’s Care", Icon: Venus },
+  { label: "Bone & Joint", Icon: Bone },
+  { label: "Skin Care", Icon: Hand },
+  { label: "ENT", Icon: Ear },
+  { label: "Dental Care", Icon: Smile },
+  { label: "Diagnostics", Icon: FlaskConical },
+];
+
+function trackIntroPointer(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType === "touch") return;
+
+  const intro = event.currentTarget;
+  const bounds = intro.getBoundingClientRect();
+  intro.style.setProperty(
+    "--intro-pointer-x",
+    `${event.clientX - bounds.left}px`,
+  );
+  intro.style.setProperty(
+    "--intro-pointer-y",
+    `${event.clientY - bounds.top}px`,
+  );
+}
 
 type Feature = {
   name: string;
@@ -178,11 +229,8 @@ function Phone({
 function Brand() {
   return (
     <Link href="/" className="brand" aria-label="Viruj Health home">
-      <Image src="/brand/logo.png" alt="Viruj Health Logo" width={34} height={34} />
-      <span>
-        viruj<span className="brand-dot">.</span>
-        <span className="brand-health"> health</span>
-      </span>
+      <Image src="/brand/logo.png" alt="" width={40} height={40} />
+      <span className="brand-name">VIRUJ Health</span>
     </Link>
   );
 }
@@ -358,12 +406,17 @@ export default function LandingPage() {
             <button
               className="menu-button"
               id="navigation-toggle"
+              type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(!menuOpen)}
             >
-              {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+              {menuOpen ? (
+                <X aria-hidden="true" />
+              ) : (
+                <Menu aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -373,10 +426,10 @@ export default function LandingPage() {
               className="mobile-nav wrap"
               id="mobile-menu"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.35, ease: easeOut }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: easeOut }}
             >
               {[
                 ["Web app", "#web-app"],
@@ -400,6 +453,7 @@ export default function LandingPage() {
       <dialog
         ref={startDialog}
         className="start-dialog"
+        data-view={dialogView}
         aria-labelledby="start-dialog-title"
         onClick={(event) => {
           if (event.target === event.currentTarget) {
@@ -419,12 +473,16 @@ export default function LandingPage() {
 
           {dialogView === "select" && (
             <>
-              <p className="eyebrow">GET STARTED WITH VIRUJ</p>
-              <h2 id="start-dialog-title">Choose a Viruj product</h2>
+              <h2 id="start-dialog-title">Get started</h2>
               <div className="start-dialog-choices">
                 <a href={destinations.webApp} className="start-dialog-choice">
-                  <span className="choice-icon"><Monitor size={24} aria-hidden="true" /></span>
-                  <span><strong>Web app</strong><small>Find care in your browser</small></span>
+                  <span className="choice-icon">
+                    <Monitor size={18} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <strong>Web app</strong>
+                    <small>Find care in your browser</small>
+                  </span>
                 </a>
                 {destinations.playStore ? (
                   <a
@@ -432,7 +490,7 @@ export default function LandingPage() {
                     className="start-dialog-choice"
                   >
                     <span className="choice-icon">
-                      <Smartphone size={24} aria-hidden="true" />
+                      <Smartphone size={18} aria-hidden="true" />
                     </span>
                     <span>
                       <strong>Mobile app</strong>
@@ -446,7 +504,7 @@ export default function LandingPage() {
                     onClick={() => setDialogView("waitlist")}
                   >
                     <span className="choice-icon">
-                      <Smartphone size={24} aria-hidden="true" />
+                      <Smartphone size={18} aria-hidden="true" />
                     </span>
                     <span>
                       <strong>Mobile app</strong>
@@ -456,7 +514,7 @@ export default function LandingPage() {
                 )}
                 <a href={destinations.provider} className="start-dialog-choice">
                   <span className="choice-icon">
-                    <Hospital size={24} aria-hidden="true" />
+                    <Hospital size={18} aria-hidden="true" />
                   </span>
                   <span>
                     <strong>Viruj ERP</strong>
@@ -534,9 +592,7 @@ export default function LandingPage() {
                       Joining waitlist...
                     </>
                   ) : (
-                    <>
-                      Get Early Access
-                    </>
+                    <>Get Early Access</>
                   )}
                 </button>
               </form>
@@ -573,48 +629,207 @@ export default function LandingPage() {
       </dialog>
 
       <main id="main">
-        <section className="guide-intro wrap" aria-labelledby="hero-title">
+        <section
+          className="guide-intro wrap"
+          aria-labelledby="hero-title"
+          onPointerMove={trackIntroPointer}
+        >
           <div className="guide-hero-copy">
-            <h1 id="hero-title">Healthcare, connected.</h1>
-            <p>Find care on the web. Follow visits on your phone. Run your practice with Viruj ERP.</p>
+            <h1 id="hero-title">
+              From search <span>to check-in.</span>
+            </h1>
+            <p>
+              Patients can find care and track their visits. Care teams can
+              review requests and manage appointments in one workspace.
+            </p>
           </div>
-          <nav className="guide-launcher" aria-label="Explore Viruj products">
-            <a href="#web-app">
-              <Monitor aria-hidden="true" />
-              <strong>Web app</strong>
-              <span>Find a doctor</span>
-            </a>
-            <a href="#patients">
-              <Smartphone aria-hidden="true" />
-              <strong>Mobile app</strong>
-              <span>Follow your visits</span>
-            </a>
-            <a href="#organizations">
-              <Hospital aria-hidden="true" />
-              <strong>Viruj ERP</strong>
-              <span>Run your practice</span>
-            </a>
-          </nav>
+          <figure className="guide-macbook">
+            <div className="guide-device-stage">
+              <div
+                className="guide-hero-tablet"
+                role="img"
+                aria-label="Viruj Home preview on a tablet with location, search, and care specialties"
+              >
+                <span className="guide-device-notch" aria-hidden="true" />
+                <div className="guide-tablet-screen" aria-hidden="true">
+                  <div className="guide-tablet-header">
+                    <div className="guide-tablet-greeting">
+                      <strong>Welcome back</strong>
+                      <Bell />
+                    </div>
+                    <div className="guide-tablet-location">
+                      <MapPin /> Ghaziabad <ChevronDown />
+                    </div>
+                    <div className="guide-tablet-search">
+                      <Search /> Search doctors, tests, clinics
+                    </div>
+                    <ul className="guide-tablet-services">
+                      {tabletServices.map(({ label, Icon }) => (
+                        <li key={label}>
+                          <Icon />
+                          {label}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="guide-tablet-content">
+                    <strong className="guide-tablet-title">
+                      Let’s find your doctor
+                    </strong>
+                    <ul className="guide-tablet-specialties">
+                      {tabletSpecialties.map(({ label, Icon }) => (
+                        <li key={label}>
+                          <span>
+                            <Icon />
+                          </span>
+                          {label}
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="guide-tablet-departments">
+                      More departments · 53 <ChevronDown />
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="guide-hero-laptop">
+                <div className="guide-macbook-display">
+                  <div className="guide-macbook-screen">
+                    <Image
+                      src="/screens/erp-workspace.svg"
+                      alt="Viruj ERP demo appointment inbox with sample requests awaiting review"
+                      width={1200}
+                      height={760}
+                      sizes="(min-width: 1500px) 940px, 72vw"
+                      priority
+                    />
+                  </div>
+                  <span className="guide-macbook-wordmark" aria-hidden="true">
+                    MacBook Pro
+                  </span>
+                </div>
+                <div className="guide-macbook-base" aria-hidden="true" />
+              </div>
+              <div className="phone guide-hero-phone">
+                <Image
+                  src="/screens/mobile/hero-home.png"
+                  alt="Viruj Home screen with doctor search, care services, and specialty shortcuts"
+                  width={720}
+                  height={1600}
+                  sizes="(min-width: 1200px) 168px, 15vw"
+                />
+                <span className="guide-device-notch" aria-hidden="true" />
+              </div>
+            </div>
+          </figure>
         </section>
 
-        <div id="products" className="wrap guide-products">
-          <section id="web-app" className="guide-product" aria-labelledby="web-title">
+        <section
+          id="how-it-works"
+          className="wrap guide-steps"
+          aria-labelledby="how-title"
+        >
+          <div className="guide-steps-lead">
+            <h2 id="how-title">
+              Fixing the disconnect between patients and care.
+            </h2>
+            <figure className="guide-steps-visual">
+              <Image
+                src="/images/viruj-clinic-consultation.webp"
+                alt="A patient and doctor speaking together during a calm clinic consultation"
+                width={1200}
+                height={800}
+                sizes="(max-width: 760px) 100vw, 42vw"
+              />
+            </figure>
+          </div>
+
+          <div className="guide-steps-perspectives">
+            <div className="guide-steps-perspective">
+              <h3>For patients</h3>
+              <p>
+                Finding a doctor should be simple. But patients often have to
+                search across different places, call clinics, and follow up just
+                to know whether a visit is confirmed.
+              </p>
+            </div>
+            <div className="guide-steps-perspective">
+              <h3>For care teams</h3>
+              <p>
+                Care teams face the same disconnect from the other side.
+                Requests arrive through calls and messages, while staff juggle
+                appointments and everyday work across separate systems.
+              </p>
+            </div>
+            <div className="guide-steps-perspective">
+              <h3>Between visits</h3>
+              <p>
+                Prescriptions, lab reports, and past notes often stay scattered
+                across clinics and folders, forcing patients to repeat their
+                history at every new appointment.
+              </p>
+            </div>
+            <div className="guide-steps-solution">
+              <h3>Viruj brings the journey together.</h3>
+              <p>
+                Patients can find care, request a visit, and follow its status.
+                Care teams can review requests and manage visits in one
+                workspace.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="products"
+          className="wrap guide-products"
+          aria-labelledby="products-title"
+        >
+          <h2 id="products-title">Explore Viruj</h2>
+          <section
+            id="web-app"
+            className="guide-product guide-web"
+            aria-labelledby="web-title"
+          >
             <div className="guide-product-copy">
-              <p className="guide-label"><Monitor aria-hidden="true" /> Web app</p>
-              <h2 id="web-title">Find a doctor.</h2>
-              <p>Compare doctors, specialties, and practices in your browser. Choose where you want to go and request an appointment.</p>
+              <p className="guide-label">
+                <Monitor aria-hidden="true" /> Web app
+              </p>
+              <h3 id="web-title">Find a doctor</h3>
+              <p>
+                Compare specialties and practices, then request an appointment
+                online.
+              </p>
               <Action href={destinations.webApp}>Open web app</Action>
             </div>
-            <div className="guide-preview guide-preview-web">
+            <div className="guide-preview">
               <WebAppointmentPreview />
             </div>
           </section>
 
-          <section id="patients" className="guide-product guide-mobile" aria-labelledby="patient-title">
+          <section
+            id="patients"
+            className="guide-product guide-mobile"
+            aria-labelledby="patient-title"
+          >
             <div className="guide-product-copy">
-              <p className="guide-label"><Smartphone aria-hidden="true" /> Mobile app</p>
-              <h2 id="patient-title">Keep your visits close.</h2>
-              <p>Find care on your phone and follow appointment requests in My Health.</p>
+              <p className="guide-label">
+                <Smartphone aria-hidden="true" /> Mobile app
+              </p>
+              <h3 id="patient-title">Keep your visits close</h3>
+              <p>
+                Find care on your phone and follow appointment requests in My
+                Health.
+              </p>
+              {destinations.playStore ? (
+                <Action href={destinations.playStore}>
+                  Get it on Google Play
+                </Action>
+              ) : (
+                <Action onClick={() => openGetStarted("waitlist")}>
+                  Join early access waitlist
+                </Action>
+              )}
             </div>
             <div className="guide-preview guide-preview-mobile">
               <div
@@ -647,16 +862,9 @@ export default function LandingPage() {
               >
                 <div className="feature-copy">
                   <div key={feature.name} className="preview-enter">
-                    <h3>{feature.title}</h3>
+                    <h4>{feature.title}</h4>
                     <p>{feature.text}</p>
                   </div>
-                  {destinations.playStore ? (
-                    <Action href={destinations.playStore}>Get it on Google Play</Action>
-                  ) : (
-                    <Action onClick={() => openGetStarted("waitlist")}>
-                      Join early access waitlist
-                    </Action>
-                  )}
                 </div>
                 <div className="feature-image">
                   <Phone screen={feature.image} alt={feature.alt} />
@@ -665,40 +873,51 @@ export default function LandingPage() {
             </div>
           </section>
 
-          <section id="organizations" className="guide-product" aria-labelledby="org-title">
+          <section
+            id="organizations"
+            className="guide-product guide-erp"
+            aria-labelledby="org-title"
+          >
             <div className="guide-product-copy">
-              <p className="guide-label"><Hospital aria-hidden="true" /> Viruj ERP</p>
-              <h2 id="org-title">Run the practice.</h2>
-              <p>Review appointment requests in one queue, coordinate visits, and give staff access based on their role.</p>
+              <p className="guide-label">
+                <Hospital aria-hidden="true" /> Viruj ERP
+              </p>
+              <h3 id="org-title">Run your practice</h3>
+              <p>
+                Review appointment requests in one queue, coordinate visits, and
+                give staff access based on their role.
+              </p>
               <div className="actions">
                 <Action href="#contact">Request a demo</Action>
-                <Action href={destinations.provider} secondary>Open ERP</Action>
+                <Action href={destinations.provider} secondary>
+                  Open ERP
+                </Action>
               </div>
             </div>
             <div className="guide-preview guide-preview-erp">
               <ErpWorkspacePreview />
             </div>
           </section>
-        </div>
+        </section>
 
-        <section id="about" className="wrap guide-coverage" aria-labelledby="about-title">
+        <section
+          id="about"
+          className="wrap guide-coverage"
+          aria-labelledby="about-title"
+        >
           <div>
-            <p className="guide-label"><MapPin aria-hidden="true" /> Coverage</p>
+            <p className="guide-label">
+              <MapPin aria-hidden="true" /> Coverage
+            </p>
             <h2 id="about-title">Starting in Delhi NCR.</h2>
           </div>
           <div>
-            <p>In-person appointment coverage focuses on Noida, Greater Noida, and Ghaziabad. Availability depends on the practice you choose.</p>
+            <p>
+              In-person appointment coverage focuses on Noida, Greater Noida,
+              and Ghaziabad. Availability depends on the practice you choose.
+            </p>
             <a href="#contact">Ask about your city</a>
           </div>
-        </section>
-
-        <section id="how-it-works" className="wrap guide-steps" aria-labelledby="how-title">
-          <h2 id="how-title">How an appointment works</h2>
-          <ol>
-            <li>Find a doctor and choose a practice.</li>
-            <li>Request a time and follow the status in My Health.</li>
-            <li>Once confirmed, follow the practice’s check-in instructions.</li>
-          </ol>
         </section>
 
         {/* FAQ SECTION */}
@@ -830,9 +1049,7 @@ export default function LandingPage() {
                       Sending message...
                     </>
                   ) : (
-                    <>
-                      Send message
-                    </>
+                    <>Send message</>
                   )}
                 </button>
               )}
