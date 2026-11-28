@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
-import { Urbanist } from "next/font/google";
+import localFont from "next/font/local";
 
-const fontUrbanist = Urbanist({
-  subsets: ["latin"],
+const fontUrbanist = localFont({
+  src: "./fonts/Urbanist-Variable.ttf",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: "100 900",
   display: "swap",
 });
 
@@ -62,7 +62,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={fontUrbanist.variable}>
+    <html lang="en" className={fontUrbanist.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('viruj-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}})()` }} />
+      </head>
       <body suppressHydrationWarning>
         <SmoothScroll>{children}</SmoothScroll>
       </body>

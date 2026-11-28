@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteReveal } from "@/components/landing-motion";
 import { destinations } from "@/data/destinations";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "Terms of Use | Viruj Health",
@@ -13,12 +15,13 @@ export default function TermsOfUsePage() {
     <main className="wrap legal-page">
       <div className="legal-back-nav">
         <Link href="/">← Back to Viruj Health</Link>
+        <ThemeToggle />
       </div>
 
-      <h1>Terms of Use</h1>
-      <p className="legal-meta">
+      <SiteReveal as="h1">Terms of Use</SiteReveal>
+      <SiteReveal as="p" className="legal-meta" delay={0.06}>
         <strong>Last Updated:</strong> October 2026 · Governing all Viruj platforms, apps, and services
-      </p>
+      </SiteReveal>
 
       <section>
         <h2>1. Acceptance of Terms</h2>

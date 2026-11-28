@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[var(--surface)] px-6 py-20 text-[var(--on-surface)]">
-      <div className="mx-auto flex w-full max-w-xl flex-col items-start gap-6 rounded-[2rem] border border-black/5 bg-white/80 p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)] backdrop-blur-sm">
+    <main className="not-found-page flex min-h-screen items-center justify-center bg-[var(--surface)] px-6 py-20 text-[var(--on-surface)]">
+      <div className="not-found-card mx-auto flex w-full max-w-xl flex-col items-start gap-6 rounded-[2rem] border border-black/5 bg-white/80 p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)] backdrop-blur-sm">
         <p className="text-sm font-semibold uppercase tracking-[0.32em] text-[var(--primary)]">
           404
         </p>

@@ -1,0 +1,17 @@
+.page { background: var(--paper); color: var(--ink); }
+
+.reading {
+  max-width: 90ch;
+  margin-inline: auto;
+  padding: clamp(48px, 6vw, 88px) 24px clamp(64px, 8vw, 110px);
+}
+
+.page .reading h1 {
+  color: var(--wine);
+  font-size: clamp(2.2rem, 3vw, 3rem);
+  margin-bottom: 32px;
+}
+
+.prose p { color: var(--ink); font-size: clamp(1.05rem, 1.2vw, 1.2rem); line-height: 1.85; }
+.prose p + p { margin-top: 1.7em; }
+.prose p:first-child { font-size: clamp(1.3rem, 1.7vw, 1.6rem); line-height: 1.65; }
