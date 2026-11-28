@@ -1,9 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { SiAppstore, SiGoogleplay } from "react-icons/si";
+import { useLandingReveal } from "@/components/landing-motion";
+import { destinations } from "@/data/destinations";
 import styles from "./FeatureBento.module.css";
 
 const DEMO_HANDOFF_MS = 400;
+
+const communityStores = [
+  { name: "App Store", url: destinations.appStore, Logo: SiAppstore, colorClass: "apple-store-logo" },
+  { name: "Google Play", url: destinations.playStore, Logo: SiGoogleplay, colorClass: "google-play-logo" },
+];
 
 function Cursor({ className }: { className: string }) {
   return (
@@ -155,6 +164,7 @@ const features = [
 
 export default function FeatureBento() {
   const section = useRef<HTMLElement>(null);
+  const reveal = useLandingReveal();
 
   useEffect(() => {
     const root = section.current;
@@ -257,9 +267,9 @@ export default function FeatureBento() {
   return (
     <section className={styles.section} id="key-features" aria-labelledby="features-title" ref={section}>
       <div className="wrap">
-        <h2 id="features-title" className={styles.heading}>
+        <motion.h2 id="features-title" className={styles.heading} {...reveal()}>
           Find care. <span>Stay connected.</span>
-        </h2>
+        </motion.h2>
         <div className={styles.grid}>
           {features.map(({ id, benefit, title, copy, Demo }) => (
             <section
@@ -268,11 +278,33 @@ export default function FeatureBento() {
               aria-labelledby={`feature-${id}-title`}
               data-feature-tile
             >
-              <div className={styles.copy}>
+              <motion.div className={styles.copy} {...reveal(0.06, 12)}>
                 <span className={styles.benefit}>{benefit}</span>
                 <h3 id={`feature-${id}-title`}>{title}</h3>
                 <p>{copy}</p>
-              </div>
+                {id === "community" && (
+                  <details className={styles.tryCommunity}>
+                    <summary>Try now</summary>
+                    <ul aria-label="Viruj mobile app stores" role="list">
+                      {communityStores.map(({ name, url, Logo, colorClass }) => {
+                        const Store = url ? "a" : "span";
+                        return (
+                          <li key={name}>
+                            <Store
+                              className={`app-store-logo ${colorClass}`}
+                              href={url || undefined}
+                              role={url ? undefined : "img"}
+                              aria-label={url ? name : `${name}, coming soon`}
+                            >
+                              <Logo size={22} aria-hidden="true" />
+                            </Store>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                )}
+              </motion.div>
               <div className={styles.demoFrame} aria-hidden="true">
                 <Demo />
               </div>

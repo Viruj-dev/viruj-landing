@@ -76,6 +76,13 @@
   pointer-events: none;
 }
 
+:global(html[data-theme="dark"]) .heading span { color: #efa9b7; }
+:global(html[data-theme="dark"]) .tile:not(.ai) { background: #242024; border-color: #494046; color: #f4edef; }
+:global(html[data-theme="dark"]) .community { background: #35252b; }
+:global(html[data-theme="dark"]) .community h3 { color: #efa9b7; }
+:global(html[data-theme="dark"]) .tile:not(.ai) .benefit,
+:global(html[data-theme="dark"]) .tile:not(.ai) .copy p { color: #d1c7cb; }
+
 .demo {
   display: block;
   width: 100%;
@@ -83,7 +90,42 @@
   color: var(--ink);
 }
 
+.community {
+  border-color: #d6aaa2;
+  background: #fbefeb;
+}
+
+.community h3 { color: var(--accent); }
 .community .copy { width: 46%; }
+.tryCommunity { margin-block-start: 16px; }
+.tryCommunity summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tryCommunity summary:hover { background: #222; }
+.tryCommunity ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 8px;
+  list-style: none;
+}
+.tryCommunity li > :is(a, span) {
+  width: 44px;
+  height: 44px;
+}
+.tryCommunity :is(summary, a):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
 .community .demoFrame {
   inset-inline-end: -32px;
   inset-block-end: -24px;

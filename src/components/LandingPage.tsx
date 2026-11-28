@@ -1,10 +1,14 @@
 "use client";
 
-import type { PointerEvent, ReactNode } from "react";
+import type { PointerEvent } from "react";
 import Image from "next/image";
-import ContactSection from "@/components/ContactSection";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import landingCareOnPhoneImg from "../../public/images/landing-care-on-phone.webp";
 import FeatureBento from "@/components/FeatureBento";
+import { useLandingReveal } from "@/components/landing-motion";
 import SiteShell from "@/components/SiteShell";
+import { CtaSection } from "@/components/sections/CtaSection";
 import {
   Activity,
   Bell,
@@ -62,7 +66,7 @@ function trackIntroPointer(event: PointerEvent<HTMLElement>) {
 const faqs: Array<[string, string]> = [
   [
     "What is Viruj?",
-    "Viruj connects a patient app with a workspace for care teams. Patients find care and request visits across departments and clinics. Providers manage those requests and their daily work seamlessly.",
+    "Patients use Viruj to find care and request visits. Clinics and hospitals use Viruj ERP to review those requests and manage visits.",
   ],
   [
     "How do I get the app?",
@@ -86,17 +90,8 @@ const faqs: Array<[string, string]> = [
   ],
 ];
 
-function SectionBlock({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return <div className={className}>{children}</div>;
-}
-
 export default function LandingPage() {
+  const reveal = useLandingReveal();
 
   return (
     <SiteShell>
@@ -106,18 +101,19 @@ export default function LandingPage() {
         onPointerMove={trackIntroPointer}
       >
         <div className="guide-hero-copy">
-          <h1 id="hero-title">
+          <motion.h1 id="hero-title" {...reveal(0.04, 14)}>
             From search <span>to check-in.</span>
-          </h1>
-          <p>
-            Patients can find care and track their visits. Care teams can
-            review requests and manage appointments in one workspace.
-          </p>
+          </motion.h1>
+          <motion.p {...reveal(0.12, 14)}>
+            Patients can find care and track their visits. Care teams can review
+            requests and manage appointments in one workspace.
+          </motion.p>
         </div>
         <figure className="guide-macbook">
           <div className="guide-device-stage">
-            <div
+            <motion.div
               className="guide-hero-tablet"
+              {...reveal(0.24, 24)}
               role="img"
               aria-label="Viruj Home preview on a tablet with location, search, and care specialties"
             >
@@ -162,8 +158,8 @@ export default function LandingPage() {
                   </span>
                 </div>
               </div>
-            </div>
-            <div className="guide-hero-laptop">
+            </motion.div>
+            <motion.div className="guide-hero-laptop" {...reveal(0.16, 28)}>
               <div className="guide-macbook-display">
                 <div className="guide-macbook-screen">
                   <Image
@@ -180,8 +176,11 @@ export default function LandingPage() {
                 </span>
               </div>
               <div className="guide-macbook-base" aria-hidden="true" />
-            </div>
-            <div className="phone guide-hero-phone">
+            </motion.div>
+            <motion.div
+              className="phone guide-hero-phone"
+              {...reveal(0.32, 24)}
+            >
               <Image
                 src="/screens/mobile/hero-home.png"
                 alt="Viruj Home screen with doctor search, care services, and specialty shortcuts"
@@ -190,7 +189,7 @@ export default function LandingPage() {
                 sizes="(min-width: 1200px) 168px, 15vw"
               />
               <span className="guide-device-notch" aria-hidden="true" />
-            </div>
+            </motion.div>
           </div>
         </figure>
       </section>
@@ -201,55 +200,55 @@ export default function LandingPage() {
         aria-labelledby="how-title"
       >
         <div className="guide-steps-lead">
-          <div className="guide-steps-summary">
+          <motion.div className="guide-steps-summary" {...reveal()}>
             <h2 id="how-title">How Viruj works</h2>
             <p>
-              Patients find care, request a visit, and track its status.
-              Care teams review requests and manage appointments in Viruj ERP.
+              Patients find care, request a visit, and track its status. Care
+              teams review requests and manage appointments in Viruj ERP.
             </p>
-          </div>
-          <figure className="guide-steps-visual">
+          </motion.div>
+          <motion.figure className="guide-steps-visual" {...reveal(0.14, 22)}>
             <Image
-              src="/images/landing-care-on-phone.webp"
+              src={landingCareOnPhoneImg}
               alt=""
               width={920}
               height={695}
               sizes="(max-width: 760px) 100vw, 42vw"
             />
-          </figure>
+          </motion.figure>
         </div>
 
         <div className="guide-steps-perspectives">
-          <div className="guide-steps-perspective">
+          <motion.div className="guide-steps-perspective" {...reveal(0.06)}>
             <h3>For patients</h3>
             <p>
               Finding a doctor should be simple. But patients often have to
               search across different places, call clinics, and follow up just
               to know whether a visit is confirmed.
             </p>
-          </div>
-          <div className="guide-steps-perspective">
+          </motion.div>
+          <motion.div className="guide-steps-perspective" {...reveal(0.12)}>
             <h3>For care teams</h3>
             <p>
-              Care teams face the same disconnect from the other side.
-              Requests arrive through calls and messages, while staff juggle
-              appointments and everyday work across separate systems.
+              Care teams face the same disconnect from the other side. Requests
+              arrive through calls and messages, while staff juggle appointments
+              and everyday work across separate systems.
             </p>
-          </div>
-          <div className="guide-steps-perspective">
+          </motion.div>
+          <motion.div className="guide-steps-perspective" {...reveal(0.18)}>
             <h3>Between visits</h3>
             <p>
               Prescriptions, lab reports, and past notes often stay scattered
               across clinics and folders, forcing patients to repeat their
               history at every new appointment.
             </p>
-          </div>
-          <figure className="guide-founder-line">
+          </motion.div>
+          <motion.figure className="guide-founder-line" {...reveal(0.12, 12)}>
             <blockquote>
               <p>&ldquo;Your next visit should build on the last.&rdquo;</p>
             </blockquote>
             <figcaption>From the founder of Viruj</figcaption>
-          </figure>
+          </motion.figure>
         </div>
       </section>
 
@@ -259,77 +258,81 @@ export default function LandingPage() {
         aria-labelledby="focus-title"
       >
         <div className="guide-focus-copy">
-          <p className="eyebrow">Our focus</p>
-          <h2 id="focus-title">From requesting a visit to finding your records</h2>
-          <p>
+          <motion.p className="eyebrow" {...reveal(0, 12)}>
+            Our focus
+          </motion.p>
+          <motion.h2 id="focus-title" {...reveal(0.06)}>
+            From requesting a visit to finding your records
+          </motion.h2>
+          <motion.p {...reveal(0.12)}>
             Viruj gives patients and care teams a shared way to manage
-            appointment requests, then helps patients find their records
-            when they need them again.
-          </p>
+            appointment requests, then helps patients find their records when
+            they need them again.
+          </motion.p>
           <ol className="guide-focus-steps" role="list">
-            <li>
+            <motion.li {...reveal(0.05, 12)}>
               <h3>Patients request a visit</h3>
-              <p>Browse local doctors by specialty and practice in the web app.</p>
-            </li>
-            <li>
+              <p>
+                Browse local doctors by specialty and practice in the web app.
+              </p>
+            </motion.li>
+            <motion.li {...reveal(0.1, 12)}>
               <h3>Care teams confirm the appointment</h3>
               <p>
                 Staff review requests in one queue in Viruj ERP, and patients
                 can check the status of their visit.
               </p>
-            </li>
-            <li>
+            </motion.li>
+            <motion.li {...reveal(0.15, 12)}>
               <h3>Patients can find their records later</h3>
               <p>
-                My Health in the mobile app brings past visits,
-                prescriptions, and lab reports into one timeline.
+                My Health in the mobile app brings past visits, prescriptions,
+                and lab reports into one timeline.
               </p>
-            </li>
+            </motion.li>
           </ol>
         </div>
-        <Image
-          className="guide-focus-art"
-          src="/images/product-erp.webp"
-          alt="A receptionist and clinician reviewing appointment requests together"
-          width={960}
-          height={640}
-          sizes="(max-width: 760px) min(100vw, 440px), 46vw"
-        />
+        <motion.div {...reveal(0.12, 24)}>
+          <Image
+            className="guide-focus-art"
+            src="/images/product-erp.webp"
+            alt="A receptionist and clinician reviewing appointment requests together"
+            width={960}
+            height={640}
+            sizes="(max-width: 760px) min(100vw, 440px), 46vw"
+          />
+        </motion.div>
       </section>
 
       <FeatureBento />
 
       {/* FAQ SECTION */}
-      <section
-        className="faq-section wrap"
-        id="faq"
-        aria-labelledby="faq-title"
-      >
-        <SectionBlock>
-          <h2 id="faq-title">Questions</h2>
-          <Image
-            className="guide-faq-art"
-            src="/images/landing-care-team.webp"
-            alt=""
-            width={1440}
-            height={814}
-            sizes="(max-width: 350px) 90vw, 320px"
-          />
-        </SectionBlock>
-        <SectionBlock className="faq-list">
-          {faqs.map(([question, answer]) => (
-            <details key={question}>
-              <summary>
-                {question}
-                <ChevronDown size={19} aria-hidden="true" />
-              </summary>
-              <p>{answer}</p>
-            </details>
-          ))}
-        </SectionBlock>
+      <section className="faq-section" id="faq" aria-labelledby="faq-title">
+        <div className="wrap faq-inner">
+          <motion.header className="faq-intro" {...reveal()}>
+            <h2 id="faq-title">Questions about Viruj</h2>
+            <p>
+              Can’t find your answer?{" "}
+              <Link className="faq-contact" href="/contact">
+                Ask us a question
+              </Link>
+            </p>
+          </motion.header>
+          <motion.div className="faq-list" {...reveal(0.1, 16)}>
+            {faqs.map(([question, answer], index) => (
+              <details key={question} name="viruj-faq" open={index === 0}>
+                <summary>
+                  {question}
+                  <ChevronDown size={18} aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </motion.div>
+        </div>
       </section>
 
-      <ContactSection />
+      <CtaSection />
     </SiteShell>
   );
 }

@@ -1,4 +1,5 @@
 import LandingPage from "@/components/LandingPage";
+import { destinations } from "@/data/destinations";
 
 export default function Page() {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://virujhealth.com";
@@ -18,7 +19,7 @@ export default function Page() {
             "@type": "ContactPoint",
             "telephone": "+917982958828",
             "contactType": "customer support",
-            "email": "help@virujhealth.com",
+            "email": destinations.email,
             "areaServed": "IN",
             "availableLanguage": ["English", "Hindi"],
           },

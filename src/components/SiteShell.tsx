@@ -4,9 +4,11 @@ import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Hospital, Menu, Monitor, Smartphone, X } from "lucide-react";
 import AppStoreBadges from "@/components/AppStoreBadges";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useLandingReveal } from "@/components/landing-motion";
 import { destinations } from "@/data/destinations";
 import { sitePages } from "@/data/site-pages";
 
@@ -24,12 +26,16 @@ function Brand() {
 
 export default function SiteShell({
   children,
+  showFooter = true,
 }: {
   children: ReactNode;
+  showFooter?: boolean;
 }) {
   const startDialog = useRef<HTMLDialogElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const reveal = useLandingReveal();
+  const reducedMotion = useReducedMotion();
 
   function openGetStarted() {
     setMenuOpen(false);
@@ -50,7 +56,7 @@ export default function SiteShell({
           }
         }}
       >
-        <div className="wrap header-inner">
+        <motion.div className="wrap header-inner" {...reveal(0, -8)}>
           <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
             {headerLinks.map(({ href, label }) => (
@@ -60,15 +66,17 @@ export default function SiteShell({
             ))}
           </nav>
           <div className="header-actions">
-            <button
+            <ThemeToggle />
+            <motion.button
               className="action action-primary header-get-started-btn"
               type="button"
               aria-label="Get started"
               aria-haspopup="dialog"
               onClick={openGetStarted}
+              whileTap={reducedMotion ? undefined : { scale: 0.96 }}
             >
               <span className="header-btn-text">Get started</span>
-            </button>
+            </motion.button>
             <button
               className="menu-button"
               id="navigation-toggle"
@@ -85,17 +93,17 @@ export default function SiteShell({
               )}
             </button>
           </div>
-        </div>
+        </motion.div>
         <AnimatePresence>
           {menuOpen && (
             <motion.nav
               className="mobile-nav wrap"
               id="mobile-menu"
               aria-label="Mobile navigation"
-              initial={{ opacity: 0, y: -4 }}
+              initial={reducedMotion ? false : { opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: easeOut }}
+              exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
+              transition={{ duration: reducedMotion ? 0 : 0.18, ease: easeOut }}
             >
               {headerLinks.map(({ href, label }) => (
                 <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setMenuOpen(false)}>
@@ -165,40 +173,41 @@ export default function SiteShell({
       <main id="main">
         {children}
       </main>
-      {/* FOOTER */}
-      <footer className="site-footer">
-        <div className="wrap footer-main">
-          <div>
-            <Brand />
-            <p>Connected healthcare for patients, clinics, and doctors.</p>
+      {showFooter && (
+        <footer className="site-footer">
+          <div className="wrap footer-main">
+            <motion.div {...reveal(0, 12)}>
+              <Brand />
+              <p>Connected healthcare for patients, clinics, and doctors.</p>
+            </motion.div>
+            <motion.nav aria-label="Footer navigation" {...reveal(0.08, 12)}>
+              <div>
+                <strong>Get started</strong>
+                <Link href="/contact">Ask for a demo</Link>
+                <a href={destinations.provider}>Provider workspace</a>
+              </div>
+              <div>
+                <strong>Trust &amp; Legal</strong>
+                <Link href="/privacy">Privacy Policy</Link>
+                <Link href="/terms">Terms of Use</Link>
+                <Link href="/#faq">Questions</Link>
+              </div>
+              <div>
+                <strong>Explore</strong>
+                {sitePages.map(({ href, label }) => (
+                  <Link key={href} href={href}>{label}</Link>
+                ))}
+              </div>
+            </motion.nav>
           </div>
-          <nav aria-label="Footer navigation">
-            <div>
-              <strong>Get started</strong>
-              <Link href="/contact">Ask for a demo</Link>
-              <a href={destinations.provider}>Provider workspace</a>
-            </div>
-            <div>
-              <strong>Trust &amp; Legal</strong>
-              <Link href="/privacy">Privacy Policy</Link>
-              <Link href="/terms">Terms of Use</Link>
-              <Link href="/#faq">Questions</Link>
-            </div>
-            <div>
-              <strong>Explore</strong>
-              {sitePages.map(({ href, label }) => (
-                <Link key={href} href={href}>{label}</Link>
-              ))}
-            </div>
-          </nav>
-        </div>
-        <div className="wrap footer-bottom">
-          <span>
-            © {new Date().getFullYear()} Viruj Health · Built for care in Noida,
-            Greater Noida &amp; Ghaziabad.
-          </span>
-        </div>
-      </footer>
+          <motion.div className="wrap footer-bottom" {...reveal(0, 8)}>
+            <span>
+              © {new Date().getFullYear()} Viruj Health · Built for care in Noida,
+              Greater Noida &amp; Ghaziabad.
+            </span>
+          </motion.div>
+        </footer>
+      )}
     </div>
   );
 }

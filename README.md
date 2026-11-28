@@ -18,20 +18,25 @@ npx tsc --noEmit
 npm run build
 ```
 
-Node 24 runs the small contact-draft test without a TypeScript test runner.
+Node 24 runs the contact email tests without a TypeScript test runner.
 
 ## Edit
 
-- `src/components/LandingPage.tsx`: content, mobile navigation, waitlist modal, app feature tabs, About & Coverage, FAQ, and contact form.
+- `src/components/LandingPage.tsx`: landing content.
+- `src/components/ContactSection.tsx`: `/contact` form.
 - `src/app/globals.css`: responsive layout, design system tokens, and visual styling.
 - `src/app/api/waitlist/route.ts`: early access patient waitlist capture.
-- `src/app/api/contact/route.ts`: direct inquiry and provider demo submission handler.
+- `src/app/api/contact/route.ts`: validates and emails contact submissions to `support@virujhealth.com` through Resend.
 - `src/app/privacy-policy/page.tsx`: App Privacy Policy (DPDP Act 2023 & Play Store compliant).
 - `src/app/terms/page.tsx`: Terms of Use.
 - `src/app/privacy/page.tsx`: Website privacy notice.
 - `src/data/destinations.ts`: verified provider portal and support contact links.
 
 Tagline is unified as **"Your care. All together."** across all page metadata, OpenGraph, Twitter, hero, and footer. The patient path captures early access waitlist entries directly to storage instead of bouncing users to mailto links.
+
+## Contact email
+
+Set `RESEND_API_KEY` in the landing site's server environment. For local development, use `.env.local`. The default sender is `Viruj Health <support@virujhealth.com>`. Set `CONTACT_FROM_EMAIL` if you use a different sender on a domain verified in Resend.
 
 ## Mobile screenshots
 

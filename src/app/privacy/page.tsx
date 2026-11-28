@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteReveal } from "@/components/landing-motion";
 import { destinations } from "@/data/destinations";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Viruj Health",
@@ -13,12 +15,13 @@ export default function PrivacyPage() {
     <main className="wrap legal-page">
       <div className="legal-back-nav">
         <Link href="/">← Back to Viruj Health</Link>
+        <ThemeToggle />
       </div>
 
-      <h1>Privacy Policy</h1>
-      <p className="legal-meta">
+      <SiteReveal as="h1">Privacy Policy</SiteReveal>
+      <SiteReveal as="p" className="legal-meta" delay={0.06}>
         <strong>Last Updated:</strong> October 2026 · Effective for all Viruj Platforms, Mobile App &amp; Patient Services
-      </p>
+      </SiteReveal>
 
       <section>
         <h2>1. Our Commitment to Privacy</h2>
