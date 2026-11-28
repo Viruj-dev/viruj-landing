@@ -1,0 +1,343 @@
+.section {
+  --demo-duration: 5.6s;
+  --settle: cubic-bezier(.2, .78, .32, 1);
+  --ink: #140c10;
+  --accent: #8b1a1a;
+  --ui-border: #b5afb2;
+  padding-block: clamp(80px, 10vw, 144px);
+}
+
+.section .heading {
+  margin-block-end: 28px;
+  font-size: clamp(48px, 5vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.heading span { color: var(--accent); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tile {
+  --tile-pad: clamp(20px, 2.3vw, 32px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 332px;
+  padding: var(--tile-pad);
+  overflow: clip;
+  border: 1px solid #d8d4d6;
+  border-radius: 16px;
+  background: #fcfbfb;
+  color: var(--ink);
+}
+
+.community, .ai { grid-column: span 7; }
+.nearby, .health { grid-column: span 5; }
+
+.copy {
+  position: relative;
+  z-index: 1;
+  max-width: 33ch;
+}
+
+.benefit {
+  display: block;
+  margin-block-end: 8px;
+  color: #554f52;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.tile h3 {
+  margin: 0;
+  font: 700 clamp(28px, 3vw, 32px)/1.12 var(--font-display, sans-serif);
+  letter-spacing: -.025em;
+}
+
+.tile p {
+  margin: 10px 0 0;
+  color: #3c3639;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.demoFrame {
+  position: absolute;
+  pointer-events: none;
+}
+
+.demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+}
+
+.community .copy { width: 46%; }
+.community .demoFrame {
+  inset-inline-end: -32px;
+  inset-block-end: -24px;
+  width: min(58%, 552px);
+}
+
+.nearby .copy { max-width: 28ch; }
+.nearby .demoFrame { inset: 0; }
+.mapCanvas { height: 100%; }
+.mapFilters {
+  position: absolute;
+  inset-inline-end: var(--tile-pad);
+  inset-block-end: 16px;
+  width: min(356px, calc(100% - 2 * var(--tile-pad)));
+}
+
+.health .copy { margin-inline-start: min(calc(42% + 32px), 248px); }
+.health .demoFrame {
+  inset-inline-start: var(--tile-pad);
+  inset-block: 0;
+  display: grid;
+  align-items: center;
+  width: min(42%, 232px);
+}
+
+.ai {
+  border-color: #2e292c;
+  background: var(--ink);
+  color: #fff;
+}
+
+.ai .copy {
+  width: 43%;
+}
+
+.ai .benefit { color: #d7d3d5; }
+.ai p { color: #edeaed; }
+.ai .demoFrame {
+  inset-inline-end: -12px;
+  inset-block-end: -22px;
+  width: min(64%, 616px);
+}
+
+.demo text { font-family: inherit; font-size: 12px; font-weight: 650; fill: currentColor; }
+.demo .eventType { fill: #554f52; font-size: 10px; }
+.demo .eventTitle { font-size: 13px; font-weight: 700; }
+.eventIcon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.demo .composerText { fill: #554f52; }
+.feedCrop { filter: grayscale(1) brightness(1.14) contrast(1.05); }
+.card, .mapChip rect {
+  fill: #fff;
+  stroke: var(--ui-border);
+  vector-effect: non-scaling-stroke;
+}
+.accent, .plusPin { fill: var(--accent); }
+.demo .onAccent, .demo .aiConfirm, .demo .aiSent { fill: #fff; }
+.skeleton { fill: none; stroke: #c4c0c2; stroke-width: 3; stroke-linecap: round; }
+.mapBlocks { fill: #eeecec; }
+.roads { fill: none; stroke: #d6d1d3; stroke-width: 2; stroke-linecap: round; }
+.mapPin, .healthDot { fill: var(--ink); }
+.mapChip.category3 rect { stroke: var(--ink); }
+.timeline { fill: none; stroke: #a6a0a3; stroke-width: 1.5; }
+.aiTyping, .aiConfirm, .communityCursor, .aiCursor { visibility: hidden; }
+.aiTyping { fill: #716a6e; }
+.secondPost { transform: translateY(19px); }
+.firstPost { transform: translateY(-7px); }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { grid-column: auto; }
+}
+
+@media (max-width: 760px) {
+  .community .copy, .ai .copy { width: auto; }
+  .community .demoFrame, .ai .demoFrame {
+    position: relative;
+    inset: auto;
+    width: min(calc(100% + 24px), 540px);
+    margin: 20px -32px -44px auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .health .copy { margin-inline-start: min(calc(39% + 20px), 248px); }
+  .health .demoFrame { width: min(39%, 232px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile { transition: opacity 180ms ease-out, border-color 180ms ease-out; }
+
+  .grid:has(.tile[data-playing]) .tile:not([data-playing]) { opacity: .7; }
+  .tile[data-playing="auto"] { border-color: var(--ink); }
+  .ai[data-playing="auto"] { box-shadow: 0 0 0 1px var(--ink); }
+
+  .tile[data-playing] .demo * {
+    animation-duration: var(--demo-duration);
+    animation-timing-function: var(--settle);
+    animation-fill-mode: both;
+  }
+  .firstPost, .joinButton, .mapPin, .plusPin, .healthEvent, .aiMessage,
+  .aiTyped, .aiTyping, .aiReply, .aiButton, .aiConfirm, .aiSent {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .tile[data-playing] .firstPost { animation-name: firstPost; }
+  .tile[data-playing] .secondPost { animation-name: secondPost; }
+  .tile[data-playing] .joinButton { animation-name: joinButton; }
+  .tile[data-playing] .communityCursor { animation-name: communityCursor; offset-path: path("M182 147 C151 165 76 168 46 126"); offset-rotate: 0deg; }
+  .tile[data-playing] .roads path { stroke-dasharray: 1; animation-name: roadDraw; }
+  .mapPin, .plusPin { transform-origin: center bottom; }
+  .tile[data-playing] .mapPin { animation-name: mapPin; }
+  .tile[data-playing] .plusPin { animation-name: plusPin; }
+  .tile[data-playing] .mapChip rect { animation-name: mapChip; }
+  .tile[data-playing] .mapChip.category3 rect { animation-name: mapChipSelected; }
+  .category0 { --phase: 0; --pin-entry: 0; }
+  .category1 { --phase: .105; --pin-entry: .035; }
+  .category2 { --phase: .21; --pin-entry: .07; }
+  .category3 { --phase: .315; --pin-entry: .105; }
+  .mapPin { animation-delay: calc(var(--demo-duration) * var(--pin-entry)); }
+  .tile[data-playing] .pinSymbol {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation-name: pinHighlight;
+    animation-delay: calc(var(--demo-duration) * var(--phase));
+  }
+  .mapChip rect { animation-delay: calc(var(--demo-duration) * var(--phase)); }
+  .tile[data-playing] .timeline { stroke-dasharray: 1; animation-name: timelineDraw; }
+  .tile[data-playing] .healthEvent { animation-name: healthEvent; transform-origin: left center; }
+  .event1 { animation-delay: calc(var(--demo-duration) * .075); }
+  .event2 { animation-delay: calc(var(--demo-duration) * .15); }
+  .event3 { animation-delay: calc(var(--demo-duration) * .225); }
+  .event4 { animation-delay: calc(var(--demo-duration) * .30); }
+  .tile[data-playing] .aiMessage { animation-name: aiMessage; }
+  .tile[data-playing] .aiTyped { animation-name: aiTyped; animation-timing-function: steps(19, end); }
+  .tile[data-playing] .aiTyping { animation-name: aiTyping; }
+  .tile[data-playing] .aiTyping circle { animation-name: typingDot; transform-box: fill-box; transform-origin: center; }
+  .aiTyping circle:nth-of-type(2) { animation-delay: calc(var(--demo-duration) * .0278); }
+  .aiTyping circle:nth-of-type(3) { animation-delay: calc(var(--demo-duration) * .0556); }
+  .tile[data-playing] .aiReply { animation-name: aiReply; }
+  .tile[data-playing] .aiButton { animation-name: aiButton; }
+  .tile[data-playing] .aiConfirm { animation-name: aiConfirm; }
+  .tile[data-playing] .aiSent { animation-name: aiSent; }
+  .tile[data-playing] .aiCursor { animation-name: aiCursor; offset-path: path("M284 156 C259 170 147 170 130 135"); offset-rotate: 0deg; }
+}
+
+@keyframes firstPost {
+  0% { clip-path: inset(0 0 100%) fill-box; transform: translateY(0); }
+  20%, 62% { clip-path: inset(0) fill-box; transform: translateY(0); }
+  86%, 100% { clip-path: inset(0) fill-box; transform: translateY(-7px); }
+}
+@keyframes joinButton {
+  0%, 28% { scale: 0; }
+  39%, 54% { scale: 1; }
+  57% { scale: .96; }
+  61%, 100% { scale: 1; }
+}
+@keyframes communityCursor {
+  0%, 34% { visibility: hidden; offset-distance: 0%; }
+  35% { visibility: visible; offset-distance: 0%; scale: 0; }
+  39% { scale: 1; }
+  54%, 57% { visibility: visible; offset-distance: 100%; scale: 1; }
+  59% { scale: .94; }
+  62% { visibility: visible; scale: 1; }
+  63%, 100% { visibility: hidden; offset-distance: 100%; }
+}
+@keyframes secondPost {
+  0%, 55% { clip-path: inset(100% 0 0) fill-box; transform: translateY(38px); }
+  84%, 100% { clip-path: inset(0) fill-box; transform: translateY(19px); }
+}
+@keyframes roadDraw {
+  0% { stroke-dashoffset: 1; }
+  28%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes mapPin {
+  0%, 11% { scale: 0; }
+  20%, 100% { scale: 1; }
+}
+@keyframes plusPin {
+  0%, 24% { transform: translateY(-17px) scale(0); }
+  35% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(0) scale(1.13); }
+  46%, 100% { transform: translateY(0) scale(1); }
+}
+@keyframes pinHighlight {
+  0%, 43%, 58% { transform: scale(.86); opacity: .55; }
+  47%, 54% { transform: scale(1.17); opacity: 1; }
+  78%, 100% { transform: scale(1); opacity: 1; }
+}
+@keyframes mapChip {
+  0%, 43%, 58%, 100% { fill: #fff; stroke: var(--ui-border); }
+  47%, 54% { fill: #fff; stroke: var(--ink); }
+}
+@keyframes mapChipSelected {
+  0%, 43% { fill: #fff; stroke: var(--ui-border); }
+  47% { fill: #fff; stroke: var(--ink); }
+  58%, 100% { fill: #fff; stroke: var(--ink); }
+}
+@keyframes timelineDraw {
+  0%, 6% { stroke-dashoffset: 1; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes healthEvent {
+  0%, 13% { clip-path: inset(0 100% 0 0) fill-box; transform: translateY(4px); }
+  25%, 100% { clip-path: inset(0) fill-box; transform: translateY(0); }
+}
+@keyframes aiMessage {
+  0% { clip-path: inset(0 0 100%) fill-box; }
+  9%, 100% { clip-path: inset(0) fill-box; }
+}
+@keyframes aiTyped {
+  0%, 8% { clip-path: inset(0 100% 0 0) fill-box; }
+  30%, 100% { clip-path: inset(0) fill-box; }
+}
+@keyframes aiTyping {
+  0%, 29% { visibility: hidden; clip-path: inset(0 100% 0 0) fill-box; }
+  30% { visibility: visible; clip-path: inset(0 100% 0 0) fill-box; }
+  33%, 38.33% { visibility: visible; clip-path: inset(0) fill-box; }
+  38.34%, 100% { visibility: hidden; }
+}
+@keyframes typingDot {
+  0%, 30%, 36%, 100% { scale: .8; }
+  33% { scale: 1.2; }
+}
+@keyframes aiReply {
+  0%, 38.33% { clip-path: inset(0 0 100%) fill-box; }
+  59%, 100% { clip-path: inset(0) fill-box; }
+}
+@keyframes aiButton {
+  0%, 48% { clip-path: inset(0 100% 0 0) fill-box; scale: 1; }
+  59%, 70% { clip-path: inset(0) fill-box; scale: 1; }
+  73% { scale: .96; }
+  77%, 100% { scale: 1; }
+}
+@keyframes aiConfirm {
+  0%, 74% { visibility: visible; clip-path: inset(0) fill-box; }
+  87%, 100% { visibility: visible; clip-path: inset(0 0 0 100%) fill-box; }
+}
+@keyframes aiSent {
+  0%, 74% { clip-path: inset(0 100% 0 0) fill-box; }
+  87%, 100% { clip-path: inset(0) fill-box; }
+}
+@keyframes aiCursor {
+  0%, 54% { visibility: hidden; offset-distance: 0%; }
+  55% { visibility: visible; offset-distance: 0%; scale: 0; }
+  59% { scale: 1; }
+  70%, 72% { visibility: visible; offset-distance: 100%; scale: 1; }
+  74% { scale: .94; }
+  77% { visibility: visible; scale: 1; }
+  78%, 100% { visibility: hidden; offset-distance: 100%; }
+}

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
-import { Urbanist } from "next/font/google";
+import localFont from "next/font/local";
 
-const fontUrbanist = Urbanist({
-  subsets: ["latin"],
+const fontUrbanist = localFont({
+  src: "./fonts/Urbanist-Variable.ttf",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: "100 900",
   display: "swap",
 });
 

@@ -3,6 +3,7 @@
 import type { PointerEvent, ReactNode } from "react";
 import Image from "next/image";
 import ContactSection from "@/components/ContactSection";
+import FeatureBento from "@/components/FeatureBento";
 import SiteShell from "@/components/SiteShell";
 import {
   Activity,
@@ -96,6 +97,7 @@ function SectionBlock({
 }
 
 export default function LandingPage() {
+
   return (
     <SiteShell>
       <section
@@ -250,6 +252,52 @@ export default function LandingPage() {
           </figure>
         </div>
       </section>
+
+      <section
+        className="wrap guide-focus"
+        id="our-focus"
+        aria-labelledby="focus-title"
+      >
+        <div className="guide-focus-copy">
+          <p className="eyebrow">Our focus</p>
+          <h2 id="focus-title">From requesting a visit to finding your records</h2>
+          <p>
+            Viruj gives patients and care teams a shared way to manage
+            appointment requests, then helps patients find their records
+            when they need them again.
+          </p>
+          <ol className="guide-focus-steps" role="list">
+            <li>
+              <h3>Patients request a visit</h3>
+              <p>Browse local doctors by specialty and practice in the web app.</p>
+            </li>
+            <li>
+              <h3>Care teams confirm the appointment</h3>
+              <p>
+                Staff review requests in one queue in Viruj ERP, and patients
+                can check the status of their visit.
+              </p>
+            </li>
+            <li>
+              <h3>Patients can find their records later</h3>
+              <p>
+                My Health in the mobile app brings past visits,
+                prescriptions, and lab reports into one timeline.
+              </p>
+            </li>
+          </ol>
+        </div>
+        <Image
+          className="guide-focus-art"
+          src="/images/product-erp.webp"
+          alt="A receptionist and clinician reviewing appointment requests together"
+          width={960}
+          height={640}
+          sizes="(max-width: 760px) min(100vw, 440px), 46vw"
+        />
+      </section>
+
+      <FeatureBento />
 
       {/* FAQ SECTION */}
       <section
