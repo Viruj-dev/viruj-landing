@@ -221,7 +221,7 @@ export default function LandingPage() {
         <div className="guide-steps-perspectives">
           <motion.div className="guide-steps-perspective" {...reveal(0.06)}>
             <h3>For patients</h3>
-            <p>
+            <p suppressHydrationWarning>
               Finding a doctor should be simple. But patients often have to
               search across different places, call clinics, and follow up just
               to know whether a visit is confirmed.
@@ -229,7 +229,7 @@ export default function LandingPage() {
           </motion.div>
           <motion.div className="guide-steps-perspective" {...reveal(0.12)}>
             <h3>For care teams</h3>
-            <p>
+            <p suppressHydrationWarning>
               Care teams face the same disconnect from the other side. Requests
               arrive through calls and messages, while staff juggle appointments
               and everyday work across separate systems.
@@ -237,7 +237,7 @@ export default function LandingPage() {
           </motion.div>
           <motion.div className="guide-steps-perspective" {...reveal(0.18)}>
             <h3>Between visits</h3>
-            <p>
+            <p suppressHydrationWarning>
               Prescriptions, lab reports, and past notes often stay scattered
               across clinics and folders, forcing patients to repeat their
               history at every new appointment.
@@ -325,7 +325,7 @@ export default function LandingPage() {
                   {question}
                   <ChevronDown size={18} aria-hidden="true" />
                 </summary>
-                <p>{answer}</p>
+                <p suppressHydrationWarning>{answer}</p>
               </details>
             ))}
           </motion.div>
