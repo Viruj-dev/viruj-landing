@@ -2,13 +2,10 @@
 
 import type { PointerEvent, ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import AppStoreBadges from "@/components/AppStoreBadges";
 import ContactSection from "@/components/ContactSection";
 import SiteShell from "@/components/SiteShell";
 import {
   Activity,
-  ArrowRight,
   Bell,
   Bone,
   BriefcaseMedical,
@@ -25,7 +22,6 @@ import {
   Smile,
   Venus,
 } from "lucide-react";
-import { destinations } from "@/data/destinations";
 
 const tabletServices = [
   { label: "Doctors", Icon: BriefcaseMedical },
@@ -246,48 +242,12 @@ export default function LandingPage() {
               history at every new appointment.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section
-        id="products"
-        className="wrap use-cases"
-        aria-labelledby="use-cases-title"
-      >
-        <h2 id="use-cases-title">Before and after a visit</h2>
-        <div className="use-cases-list">
-          <article className="use-case" id="web-app">
-            <p className="use-case-audience">For patients</p>
-            <h3>Your visits and records</h3>
-            <p>
-              Browse local providers and track appointment requests. In the
-              mobile app, My Health keeps past visits, prescriptions, and lab
-              reports in one timeline.
-            </p>
-            <div className="use-case-links">
-              <a href={destinations.webApp}>
-                Open the web app <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-              </a>
-            </div>
-            <div id="patients">
-              <AppStoreBadges />
-            </div>
-          </article>
-
-          <article className="use-case" id="organizations">
-            <p className="use-case-audience">For clinics and hospitals</p>
-            <h3>A shared appointment queue</h3>
-            <p>
-              Review requests and confirm visits in Viruj ERP. Reception
-              staff and clinicians get access based on their roles.
-            </p>
-            <div className="use-case-links">
-              <Link href="/contact">
-                Request a demo <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
-              </Link>
-              <a href={destinations.provider}>Provider login</a>
-            </div>
-          </article>
+          <figure className="guide-founder-line">
+            <blockquote>
+              <p>&ldquo;Your next visit should build on the last.&rdquo;</p>
+            </blockquote>
+            <figcaption>From the founder of Viruj</figcaption>
+          </figure>
         </div>
       </section>
 

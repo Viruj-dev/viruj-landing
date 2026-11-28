@@ -11,6 +11,7 @@ import { destinations } from "@/data/destinations";
 import { sitePages } from "@/data/site-pages";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
+const headerLinks = [{ href: "/", label: "Home" }, ...sitePages] as const;
 
 function Brand() {
   return (
@@ -52,7 +53,7 @@ export default function SiteShell({
         <div className="wrap header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
-            {sitePages.map(({ href, label }) => (
+            {headerLinks.map(({ href, label }) => (
               <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
                 {label}
               </Link>
@@ -96,7 +97,7 @@ export default function SiteShell({
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.18, ease: easeOut }}
             >
-              {sitePages.map(({ href, label }) => (
+              {headerLinks.map(({ href, label }) => (
                 <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setMenuOpen(false)}>
                   {label}
                 </Link>
