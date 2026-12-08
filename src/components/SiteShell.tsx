@@ -5,10 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Hospital, Menu, Monitor, Smartphone, X } from "lucide-react";
+import { Hospital, Menu, QrCode, Smartphone, X } from "lucide-react";
 import AppStoreBadges from "@/components/AppStoreBadges";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useLandingReveal } from "@/components/landing-motion";
+import { careCities } from "@/data/care-cities";
 import { destinations } from "@/data/destinations";
 import { sitePages } from "@/data/site-pages";
 
@@ -139,15 +140,15 @@ export default function SiteShell({
 
           <h2 id="start-dialog-title">Get started</h2>
           <div className="start-dialog-choices">
-            <a href={destinations.webApp} className="start-dialog-choice">
+            <Link href="/find-care" className="start-dialog-choice" onClick={() => startDialog.current?.close()}>
               <span className="choice-icon">
-                <Monitor size={18} aria-hidden="true" />
+                <QrCode size={18} aria-hidden="true" />
               </span>
               <span>
-                <strong>Web app</strong>
-                <small>Find care in your browser</small>
+                <strong>Find a doctor</strong>
+                <small>Open the patient web app on your phone</small>
               </span>
-            </a>
+            </Link>
             <div className="start-dialog-choice">
               <span className="choice-icon">
                 <Smartphone size={18} aria-hidden="true" />
@@ -194,6 +195,9 @@ export default function SiteShell({
               </div>
               <div>
                 <strong>Explore</strong>
+                {careCities.map(({ slug, name }) => (
+                  <Link key={slug} href={`/doctors/${slug}`}>Doctors in {name}</Link>
+                ))}
                 {sitePages.map(({ href, label }) => (
                   <Link key={href} href={href}>{label}</Link>
                 ))}

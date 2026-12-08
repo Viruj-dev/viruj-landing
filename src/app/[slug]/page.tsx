@@ -43,15 +43,15 @@ function ProductPage() {
         <SiteReveal as="section" className="site-product-row">
           <div className="site-product-copy">
             <h2>Web app</h2>
-            <p>Browse local providers and request appointments from your browser.</p>
+            <p>Browse local providers and request appointments from your phone’s browser.</p>
             <ul className="site-product-features">
               <li>Explore doctors by specialty and practice</li>
               <li>Check consultation fees when listed</li>
               <li>Send a visit request for the care team to review</li>
             </ul>
-            <a className="site-content-link" href={destinations.webApp}>
-              Open the web app
-            </a>
+            <Link className="site-content-link" href="/find-care">
+              Open the web app on your phone
+            </Link>
           </div>
           <Image
             className="site-product-art"
