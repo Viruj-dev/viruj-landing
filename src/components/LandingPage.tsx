@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import landingCareOnPhoneImg from "../../public/images/landing-care-on-phone.webp";
 import FeatureBento from "@/components/FeatureBento";
 import { useLandingReveal } from "@/components/landing-motion";
+import PatientEntry from "@/components/PatientEntry";
 import SiteShell from "@/components/SiteShell";
 import { CtaSection } from "@/components/sections/CtaSection";
 import {
@@ -108,6 +109,7 @@ export default function LandingPage() {
             Patients can find care and track their visits. Care teams can review
             requests and manage appointments in one workspace.
           </motion.p>
+          <PatientEntry />
         </div>
         <figure className="guide-macbook">
           <div className="guide-device-stage">

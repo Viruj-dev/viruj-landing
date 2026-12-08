@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { destinations } from "@/data/destinations";
 import { JourneyAnimation } from "./JourneyAnimation";
@@ -13,7 +14,6 @@ const COPY = {
 };
 
 const LINKS = {
-  primary: destinations.webApp,
   secondary: destinations.provider,
 };
 
@@ -34,9 +34,9 @@ export function CtaSection() {
           </h2>
           <p className="mx-auto mt-4 max-w-[52ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg">{COPY.subline}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <motion.a href={LINKS.primary} whileTap={press} className={`${LINK_STYLES} bg-[#8b1a1a] text-[#fff7f2] hover:bg-[#721515]`}>
+            <Link href="/find-care" className={`${LINK_STYLES} bg-[#8b1a1a] text-[#fff7f2] hover:bg-[#721515]`}>
               {COPY.primary}
-            </motion.a>
+            </Link>
             <motion.a href={LINKS.secondary} whileTap={press} className={`${LINK_STYLES} border border-[var(--line)] text-[var(--ink)] hover:bg-[var(--soft)]`}>
               {COPY.secondary}
             </motion.a>

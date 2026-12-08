@@ -1,0 +1,55 @@
+.patient-entry {
+  margin-top: 1.25rem;
+}
+.patient-entry .patient-entry-phone {
+  display: none;
+}
+.care-guide {
+  max-width: 800px;
+}
+.care-guide > :not(:first-child) {
+  margin-top: 2rem;
+}
+.care-guide ol {
+  padding-inline-start: 1.5rem;
+  list-style: decimal;
+}
+.care-guide ol li + li {
+  margin-top: .5rem;
+}
+.care-city-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.care-city-links a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.care-qr-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+.care-qr-panel img {
+  display: block;
+  background: #fff;
+  border-radius: .375rem;
+}
+@media (max-width: 600px) {
+  .patient-entry .patient-entry-phone {
+    display: inline-flex;
+  }
+  .patient-entry .patient-entry-desktop {
+    display: none;
+  }
+  .care-qr-panel {
+    grid-template-columns: 1fr;
+  }
+}

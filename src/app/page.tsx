@@ -2,7 +2,7 @@ import LandingPage from "@/components/LandingPage";
 import { destinations } from "@/data/destinations";
 
 export default function Page() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://virujhealth.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.virujhealth.com";
 
   const jsonLd = {
     "@context": "https://schema.org",

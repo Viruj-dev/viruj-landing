@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@/app/globals.css";
+import "@/app/patient-discovery.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import localFont from "next/font/local";
 
@@ -12,14 +13,14 @@ const fontUrbanist = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://virujhealth.com"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.virujhealth.com"
   ),
   title: {
     default: "Viruj Health | Healthcare Platform for Patients & Providers",
     template: "%s | Viruj Health",
   },
   description:
-    "Viruj connects patients with doctors, clinics, and hospitals for streamlined appointment scheduling, digital medical records, and unified healthcare workflows.",
+    "Find doctors and request clinic visits in Noida, Greater Noida, and Ghaziabad with Viruj Health. Open the patient web app on your phone.",
   alternates: {
     canonical: "/",
   },
