@@ -11,6 +11,20 @@ const fontUrbanist = localFont({
   display: "swap",
 });
 
+const sharePreview = {
+  title: "Viruj Health | From search to check-in",
+  description:
+    "Find doctors in Noida, Greater Noida, and Ghaziabad. Request a visit online and check when it’s confirmed.",
+  images: [
+    {
+      url: "/share-card.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Viruj Health. From search to check-in. The Viruj doctor directory and the Viruj ERP appointment inbox, shown with sample data.",
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.virujhealth.com"
@@ -25,29 +39,15 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Viruj Health | Your care. All together.",
-    description:
-      "Find care, request a visit, and keep track. Viruj connects a patient app with a workspace for doctors, clinics, hospitals, and labs.",
+    ...sharePreview,
     url: "/",
     siteName: "Viruj Health",
     locale: "en_IN",
     type: "website",
-    images: [
-      {
-        // TODO: Ensure a 1200x630px Open Graph banner is placed at public/og-image.png
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Viruj Health | Connected Healthcare Platform",
-      },
-    ],
   },
   twitter: {
+    ...sharePreview,
     card: "summary_large_image",
-    title: "Viruj Health | Your care. All together.",
-    description:
-      "Find care, request a visit, and keep track. One connected healthcare platform.",
-    images: ["/og-image.png"],
   },
   icons: {
     icon: "/brand/logo.png",
